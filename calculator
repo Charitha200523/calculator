@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Neon Calculator</title>
+<style>
+    /* Animated Gradient Background */
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(270deg, #ff4d6d, #6a5cff, #00ffd5, #ff4d6d);
+        background-size: 800% 800%;
+        animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Calculator Container */
+    .calculator {
+        background: rgba(0,0,0,0.85);
+        padding: 25px;
+        border-radius: 25px;
+        width: 350px;
+        box-shadow: 0 0 40px rgba(0,255,255,0.5), 0 0 80px rgba(255,77,109,0.3);
+        backdrop-filter: blur(10px);
+        transition: 0.3s;
+    }
+
+    .calculator:hover {
+        box-shadow: 0 0 60px rgba(0,255,255,0.7), 0 0 100px rgba(255,77,109,0.5);
+    }
+
+    /* Display */
+    #display {
+        width: 100%;
+        height: 70px;
+        font-size: 36px;
+        text-align: right;
+        border: none;
+        border-radius: 15px;
+        padding: 10px;
+        margin-bottom: 20px;
+        background: rgba(20,20,20,0.7);
+        color: #00fff0;
+        box-shadow: inset 0 0 15px rgba(0,255,255,0.3);
+        transition: 0.3s;
+    }
+
+    /* Buttons Grid */
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    /* Button Styles */
+    button {
+        padding: 20px;
+        border: none;
+        border-radius: 15px;
+        font-size: 22px;
+        cursor: pointer;
+        background: linear-gradient(145deg, #ff4d6d, #6a5cff);
+        color: #fff;
+        box-shadow: 0 0 10px #ff4d6d, 0 0 20px #6a5cff;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 0 20px #ff4d6d, 0 0 40px #6a5cff, 0 0 60px #00fff0;
+    }
+
+    /* Operator Buttons */
+    .operator {
+        background: linear-gradient(145deg, #ff3c6e, #ff9c3c);
+        box-shadow: 0 0 10px #ff3c6e, 0 0 20px #ff9c3c;
+    }
+
+    .operator:hover {
+        background: linear-gradient(145deg, #ff6680, #ffb066);
+        box-shadow: 0 0 20px #ff3c6e, 0 0 40px #ff9c3c, 0 0 60px #ffdf6c;
+    }
+
+    /* Equal Button */
+    .equal {
+        background: linear-gradient(145deg, #28a745, #00ff96);
+        color: #000;
+        grid-column: span 2;
+        box-shadow: 0 0 10px #28a745, 0 0 20px #00ff96;
+    }
+
+    .equal:hover {
+        background: linear-gradient(145deg, #1e7e34, #00ff7a);
+        box-shadow: 0 0 25px #28a745, 0 0 50px #00ff96;
+        transform: translateY(-3px) scale(1.05);
+    }
+
+    /* Responsive */
+    @media(max-width: 400px) {
+        .calculator { width: 90%; padding: 20px; }
+        #display { font-size: 28px; height: 60px; }
+        button { font-size: 20px; padding: 18px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <input id="display" type="text" disabled>
+    <div class="buttons">
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button onclick="append('%')">%</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById("display");
+
+    function append(value) {
+        display.value += value;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            display.value = eval(display.value);
+        } catch {
+            display.value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
